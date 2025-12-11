@@ -1,0 +1,58 @@
+// Hero Glow Animation
+const heroTitle = document.querySelector('.hero h2');
+let glow = false;
+setInterval(() => {
+  heroTitle.style.textShadow = glow ? '0 0 10px #8c66ff' : 'none';
+  glow = !glow;
+}, 1000);
+
+// Navigation
+const navLinks = document.querySelectorAll("nav a");
+const pages = document.querySelectorAll(".page");
+
+navLinks.forEach(link => {
+  link.addEventListener("click", () => {
+    const target = link.dataset.page;
+
+    navLinks.forEach(l => l.classList.remove("active"));
+    link.classList.add("active");
+
+    pages.forEach(page => {
+      page.classList.toggle("active", page.id === target);
+    });
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+
+// Add Buy Button
+document.querySelectorAll(".anime-card").forEach(card => {
+  const buyBtn = document.createElement("div");
+  buyBtn.className = "buy-btn";
+  buyBtn.textContent = "Buy Franchise";
+  card.appendChild(buyBtn);
+
+  buyBtn.addEventListener("click", e => {
+    e.stopPropagation();
+    document.getElementById("franchiseTitle").textContent =
+      "Franchise: " + card.querySelector("p").textContent;
+
+    document.getElementById("buyModal").style.display = "flex";
+  });
+});
+
+// Close Modal
+document.getElementById("closeModal").onclick = () => {
+  document.getElementById("buyModal").style.display = "none";
+};
+
+// Confirm Buy
+document.getElementById("confirmBuy").onclick = () => {
+  const name = document.getElementById("buyerName").value;
+  const email = document.getElementById("buyerEmail").value;
+
+  if (!name || !email) return alert("Please fill in all fields.");
+
+  alert("Thank you! Your franchise purchase request has been submitted.");
+  document.getElementById("buyModal").style.display = "none";
+};
